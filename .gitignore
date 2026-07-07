@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+*.pyc
+.env
+.env.local
+.pytest_cache/
+node_modules/
+.next/
+.vercel
+uv.lock

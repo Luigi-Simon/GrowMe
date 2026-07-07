@@ -10,7 +10,8 @@
 
 ## Global Constraints
 
-- Python 3.12 managed with `uv`; Node 20+; backend port **8000**, frontend port **3000**.
+- Python 3.12 managed with `uv` (invoke as `python -m uv ...` on this machine); Node 20+; backend port **8000**, frontend port **3000**.
+- Scaffolded versions (already installed in `web/`): **Next.js 16**, **AI SDK `ai@7` / `@ai-sdk/react@4`**, `@xyflow/react@12`, `recharts@3`. Where Task 11's chat snippets assume AI SDK v5 idioms, verify against the installed v7 API (`useChat`, `sendMessage`, message `parts`) and adapt.
 - LLM models (exact LiteLLM ids): reasoning tier `groq/llama-3.3-70b-versatile`, fast tier `groq/llama-3.1-8b-instant`. Never hardcode model ids outside `api/src/growme/config.py`.
 - Bedrock/Zep/auth are **addons** — do not build them in these tasks. Bedrock arrives via env-var swap only (documented in Task 17).
 - Env var names: `DATABASE_URL`, `GROQ_API_KEY`, `REASONING_MODEL`, `FAST_MODEL`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST`; frontend: `NEXT_PUBLIC_API_URL`, `GROQ_API_KEY`.
