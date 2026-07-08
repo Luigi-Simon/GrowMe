@@ -1,14 +1,16 @@
 # GrowMe — Hackathon Execution Plan (for the 4 engineers)
 
 This is OUR playbook for AABW (build kicks off Day 4 — July 11, demos Day 5 — July 12).
-Read it once fully before the hackathon. During the hackathon, you only need three
+Read it once fully before the hackathon. During the hackathon, you only need four
 documents:
 
-1. **This file** — who does what, when, and the AI prompts to paste.
-2. `docs/superpowers/plans/2026-07-07-growme-implementation.md` — **"the Plan"**: the
+1. **`WhatYouDo.md`** — your personal role card: what YOU install, research, and
+   build. Read your section first if you're new to this repo.
+2. **This file** — the timeline, checkpoints, and the AI prompts to paste.
+3. `docs/superpowers/plans/2026-07-07-growme-implementation.md` — **"the Plan"**: the
    17 tasks with code skeletons. Your AI agent implements these; you review.
-3. `AGENTS.md` (root, `api/`, `web/`) — context the AI agents read. You should read
-   them too, once.
+4. `AGENTS.md` (root, `api/`, `web/`) — context the AI agents read. You should read
+   them too, once. (`manual_steps.md` has the click-by-click account setup.)
 
 **The golden rule: we are not writing most of the code — Claude Code / Codex is.
 Our job is to feed it the right task, review what it produces, run the tests, and

@@ -3,6 +3,7 @@
 Every external account, API key, and dashboard we need, with exact click-by-click
 steps. Work through this top-to-bottom before Day 4. Items marked **[ONE PERSON]**
 are done once for the whole team; items marked **[EVERYONE]** are per-laptop.
+(Not sure which items are yours? `WhatYouDo.md` lists them per person.)
 
 **Where keys go:** we keep ONE shared team password doc (Google Doc or whatever we
 agree on). Every key/URL created below gets pasted there immediately, with a label.

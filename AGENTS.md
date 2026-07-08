@@ -49,6 +49,7 @@ product's core mechanic. Rounds are immutable once written.
 | `docs/superpowers/plans/2026-07-07-growme-implementation.md` | **The implementation plan. Source of truth for what to build**, task by task, with code skeletons, exact interfaces, and tests. If you were assigned "Task N", this is where Task N is defined. | every task |
 | `docs/superpowers/specs/2026-07-07-growme-architecture-design.md` | The design spec: architecture rationale, judging strategy, enterprise addons, demo script. | design questions, scope questions |
 | `AABW Larpers.md` | The original hackathon pitch document. Historical context only — the spec and plan supersede it (notably: Zep and Bedrock were demoted to addons). | curiosity |
+| `HACKATHON_PLAN.md`, `WhatYouDo.md`, `manual_steps.md`, `README.md` | Docs for the human team: execution timeline, per-person roles, account setup. **Not build specs** — never treat these as task definitions; if they conflict with the implementation plan, the plan wins. | nothing (humans only) |
 
 ## Global constraints (violating these = rejected work)
 
