@@ -35,8 +35,9 @@ and make TIME TRAVEL (forking a timeline) work.
 
 **Download/install (manual_steps.md §1):** Git, Python, uv, Node, Claude Code or Codex.
 
-**Accounts you create:** Groq (manual_steps.md §4). You own the Groq key — create
-it, TEST it with the PowerShell command in that section, put it in the password doc.
+**Accounts you create:** OpenAI (manual_steps.md §4). You own the OpenAI key — we
+have $80 API credits on that account. Create the key, TEST it with the PowerShell
+command in that section, set a usage limit, put the key in the password doc.
 
 **Research before Day 4 (~1 hour total):**
 - Skim LangGraph's docs on "persistence / checkpoints / time travel" — you don't
@@ -152,6 +153,10 @@ thinking, including the recovery steps (refresh → seeded tab → screenshots).
 
 ## 📊 Business Person 1 — "Pitch"
 
+**➡ Your full playbook is `ForBusiness.md` — read that file, it's written for you
+two and covers everything below in detail (deadlines, research method, deck slides,
+judge answers).**
+
 **Your job in one sentence:** own the story: the deck, the 3-minute script, and the
 Founder Mode framing ("organizational memory you can argue with").
 
@@ -177,15 +182,19 @@ run, Bedrock config-flip, Langfuse audit trail).
 
 ## 🎯 Business Person 2 — "Ops & Perks"
 
+**➡ Your full playbook is `ForBusiness.md` — read that file first. Note: BOTH
+business people pitch on stage; roles inside.**
+
 **Your job in one sentence:** everything administrative that would otherwise
 interrupt an engineer: registration, perks, deadlines, partner booths.
 
 **Download/research:** none technical. Live in the AABW portal.
 
 **Before Day 4 (this is the critical part):**
-- manual_steps.md §6: collect EVERY relevant credit from the Perks tab — Groq first
-  (our engine runs on it), then Anthropic/OpenAI (backups), then AWS (needed for our
-  AWS-track addon). Paste codes into the password doc with labels.
+- manual_steps.md §6: collect EVERY relevant credit from the Perks tab — we already
+  run on $80 of OpenAI credits, so grab extra OpenAI/Anthropic/Groq codes as backups,
+  and AWS credits (needed for our AWS-track addon). Paste codes into the password
+  doc with labels.
 - Get the official answer to: **"is code written before Day 4 allowed?"** Engineer 1
   needs this answer by Day 3 lunch.
 - Write the submission deadline + demo slot format at the top of the password doc.

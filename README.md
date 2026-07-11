@@ -12,6 +12,7 @@ competitor, market). Freeze any moment and interrogate an agent about WHY it act
 | You are... | Read |
 |---|---|
 | A teammate figuring out your job | [WhatYouDo.md](WhatYouDo.md) |
+| A business teammate (pitch/research/ops) | [ForBusiness.md](ForBusiness.md) |
 | Setting up accounts/keys/laptop | [manual_steps.md](manual_steps.md) |
 | Running the hackathon build | [HACKATHON_PLAN.md](HACKATHON_PLAN.md) |
 | An AI agent assigned a build task | [AGENTS.md](AGENTS.md) → the implementation plan |
@@ -27,4 +28,4 @@ cd ../web && npm install && npm run build                # → compiles
 ## Stack
 
 Next.js + React Flow · FastAPI + LangGraph (Postgres checkpointer = the multiverse) ·
-Supabase · LiteLLM (Groq) · Langfuse
+Supabase · LiteLLM (OpenAI) · Langfuse

@@ -58,9 +58,10 @@ This prep is what makes the build days calm instead of chaotic. Split it up:
 - [ ] **Eng 2:** create the shared Supabase project, put the connection string in the
       team password doc. Create Langfuse Cloud account + keys.
 - [ ] **Business team (chase these) + Eng 1 (verify they work):** AABW Perks tab —
-      Groq API credits (critical), Anthropic/OpenAI credits (nice), AWS credits (for
-      the addon). Put every key in the team password doc. **Test the Groq key with one
-      real API call before Day 4.**
+      we already have $80 OpenAI API credits (our engine runs on these) — grab any
+      extra OpenAI/Anthropic/Groq codes as backups, and AWS credits (for the addon).
+      Put every key in the team password doc. **Test the OpenAI key with one real
+      API call before Day 4** (command in manual_steps.md §4).
 - [ ] **Eng 1 — THE SPIKE (most important prep item):** run Plan Tasks 2–5 early, at
       the latest on Day 3 evening. Task 5's fork test is our go/no-go: if LangGraph
       forking works, the product works. Doing this before the clock starts means we
@@ -69,6 +70,9 @@ This prep is what makes the build days calm instead of chaotic. Split it up:
       if required.)
 - [ ] **Everyone:** copy `api/.env.example` → `api/.env` and
       `web/.env.local.example` → `web/.env.local`, fill from the password doc.
+- [ ] **Business team — HARD DEADLINE: confirm our track on Devpost by July 10,
+      9:00 PM ICT** (Founder Mode; dual-enter Built with AWS). Miss this and we
+      cannot compete. Submission deadline is July 12, 9:00 AM Hanoi time.
 - [ ] **Eng 3 + 4:** read React Flow's quickstart (15 min) and the AI SDK v7 `useChat`
       docs so you can judge whether the AI's frontend code is sane.
 
@@ -139,9 +143,14 @@ each individually demoable. Sleep is also a valid addon — a rested demo driver
 a sleepy one with one more feature.
 
 ### Day 5 morning (July 12) — Freeze
-- **Code freeze 2 hours before demo slot.** After the freeze: rehearse, charge
-  laptops, pre-load the seeded simulation in a browser tab, screenshot every screen
-  as backup slides.
+- **HARD DEADLINE: Devpost submission closes 9:00 AM Hanoi time.** That's the real
+  code freeze — plan to stop building by ~7:30 AM at the absolute latest, and treat
+  "submitted by 8:30" as the goal. Judging then runs in two rounds (round 1 covers
+  every team — likely partly from the submission itself; shortlisted teams pitch on
+  stage in round 2), so **record the ~3-minute demo video the night before, while
+  everything works** — it may BE our round-1 pitch.
+- After the freeze: rehearse, charge laptops, pre-load the seeded simulation in a
+  browser tab, screenshot every screen as backup slides.
 - One engineer (Eng 4 suggested — they built the flows) drives the live demo.
   Everyone else knows the reset steps if something hangs: refresh → seeded sim tab →
   screenshots. Three fallback layers, ordered.

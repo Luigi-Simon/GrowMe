@@ -4,17 +4,17 @@
 
 **Goal:** Build GrowMe — a branching multi-agent business-strategy simulator ("Git for Business Strategy") with an Interrogation Room — demo-ready for AABW Demo Day (Founder Mode track, Organizational AI Memory problem statement).
 
-**Architecture:** Next.js + React Flow frontend (Vercel) talks REST/SSE to a Python FastAPI backend running a LangGraph simulation engine whose Postgres checkpointer IS the multiverse: each timeline is a thread, branching is forking a thread from a checkpoint, and interrogation loads a checkpoint into a frozen chat. All LLM calls route through LiteLLM (Groq two-tier) with Langfuse tracing.
+**Architecture:** Next.js + React Flow frontend (Vercel) talks REST/SSE to a Python FastAPI backend running a LangGraph simulation engine whose Postgres checkpointer IS the multiverse: each timeline is a thread, branching is forking a thread from a checkpoint, and interrogation loads a checkpoint into a frozen chat. All LLM calls route through LiteLLM (OpenAI two-tier) with Langfuse tracing.
 
-**Tech Stack:** Python 3.12, FastAPI, LangGraph + `langgraph-checkpoint-postgres`, LiteLLM, Langfuse, Supabase Postgres, psycopg3 · Next.js 15 (App Router, TS), @xyflow/react, Vercel AI SDK (`@ai-sdk/react`, `@ai-sdk/groq`), Tailwind, Recharts.
+**Tech Stack:** Python 3.12, FastAPI, LangGraph + `langgraph-checkpoint-postgres`, LiteLLM, Langfuse, Supabase Postgres, psycopg3 · Next.js 16 (App Router, TS), @xyflow/react, Vercel AI SDK (`@ai-sdk/react`, `@ai-sdk/openai`), Tailwind, Recharts.
 
 ## Global Constraints
 
 - Python 3.12 managed with `uv` (invoke as `python -m uv ...` on this machine); Node 20+; backend port **8000**, frontend port **3000**.
 - Scaffolded versions (already installed in `web/`): **Next.js 16**, **AI SDK `ai@7` / `@ai-sdk/react@4`**, `@xyflow/react@12`, `recharts@3`. Where Task 11's chat snippets assume AI SDK v5 idioms, verify against the installed v7 API (`useChat`, `sendMessage`, message `parts`) and adapt.
-- LLM models (exact LiteLLM ids): reasoning tier `groq/llama-3.3-70b-versatile`, fast tier `groq/llama-3.1-8b-instant`. Never hardcode model ids outside `api/src/growme/config.py`.
+- LLM provider is **OpenAI** (we have $80 API credits). Exact LiteLLM ids: reasoning tier `openai/gpt-5.4-mini`, fast tier `openai/gpt-5.4-nano` (verified against OpenAI's pricing page July 2026: $0.75/$4.50 and $0.20/$1.25 per M tokens — $80 is ample). If agent quality feels weak during prompt tuning, upgrade via env var only: `REASONING_MODEL=openai/gpt-5.4`. Never hardcode model ids outside `api/src/growme/config.py` (exception: the frontend setup-chat route hardcodes its own small-talk model).
 - Bedrock/Zep/auth are **addons** — do not build them in these tasks. Bedrock arrives via env-var swap only (documented in Task 17).
-- Env var names: `DATABASE_URL`, `GROQ_API_KEY`, `REASONING_MODEL`, `FAST_MODEL`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST`; frontend: `NEXT_PUBLIC_API_URL`, `GROQ_API_KEY`.
+- Env var names: `DATABASE_URL`, `OPENAI_API_KEY`, `REASONING_MODEL`, `FAST_MODEL`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_HOST`; frontend: `NEXT_PUBLIC_API_URL`, `OPENAI_API_KEY`.
 - KPIs are exactly: `cash`, `revenue`, `market_share`, `sentiment` (floats; sentiment & market_share 0–100).
 - Agent roles are exactly: `customer`, `competitor`, `market`.
 - Engine unit tests use LangGraph `MemorySaver` and mocked LLM calls — no network, no Postgres. Only `scripts/` and the running app touch real services.
@@ -80,9 +80,9 @@ pythonpath = ["src"]
 
 ```env
 DATABASE_URL=postgresql://postgres:postgres@localhost:5432/growme
-GROQ_API_KEY=gsk_...
-REASONING_MODEL=groq/llama-3.3-70b-versatile
-FAST_MODEL=groq/llama-3.1-8b-instant
+OPENAI_API_KEY=sk-...
+REASONING_MODEL=openai/gpt-5.4-mini
+FAST_MODEL=openai/gpt-5.4-nano
 LANGFUSE_PUBLIC_KEY=
 LANGFUSE_SECRET_KEY=
 LANGFUSE_HOST=https://cloud.langfuse.com
@@ -96,9 +96,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     database_url: str = "postgresql://postgres:postgres@localhost:5432/growme"
-    groq_api_key: str = ""
-    reasoning_model: str = "groq/llama-3.3-70b-versatile"
-    fast_model: str = "groq/llama-3.1-8b-instant"
+    openai_api_key: str = ""
+    reasoning_model: str = "openai/gpt-5.4-mini"
+    fast_model: str = "openai/gpt-5.4-nano"
     langfuse_public_key: str = ""
     langfuse_secret_key: str = ""
     langfuse_host: str = "https://cloud.langfuse.com"
@@ -371,7 +371,7 @@ from pydantic import BaseModel, ValidationError
 
 from .config import settings
 
-os.environ.setdefault("GROQ_API_KEY", settings.groq_api_key)
+os.environ.setdefault("OPENAI_API_KEY", settings.openai_api_key)
 
 if settings.langfuse_public_key:
     os.environ["LANGFUSE_PUBLIC_KEY"] = settings.langfuse_public_key
@@ -1270,7 +1270,7 @@ def test_fork():
 Run: `uv run pytest -v`
 Expected: all PASS (test_health included — `create_app(None)` only builds production services inside lifespan, and TestClient in test_health triggers lifespan... **if test_health now fails trying to connect to Postgres, change it to `TestClient(create_app(services=object()))`**).
 
-- [ ] **Step 6: Smoke-test live (real DB + Groq key in `api/.env`)**
+- [ ] **Step 6: Smoke-test live (real DB + OpenAI key in `api/.env`)**
 
 Run: `uv run uvicorn growme.main:app --port 8000` then in another shell:
 `curl -N -X POST localhost:8000/simulations -H "content-type: application/json" -d "{\"transcript\":[{\"role\":\"user\",\"content\":\"I run a specialty coffee subscription, $50/mo, $20k budget, targeting urban professionals, main competitor BeanBox, goal 1000 subscribers in 90 days\"}]}"`
@@ -1435,13 +1435,13 @@ git commit -m "feat: interrogation room with frozen-time agent chat"
 - [ ] **Step 1: Scaffold** (from repo root)
 
 Run: `npx create-next-app@latest web --typescript --tailwind --eslint --app --src-dir=false --import-alias "@/*" --use-npm --yes`
-Then: `cd web && npm i @xyflow/react recharts ai @ai-sdk/react @ai-sdk/groq`
+Then: `cd web && npm i @xyflow/react recharts ai @ai-sdk/react @ai-sdk/openai`
 
 - [ ] **Step 2: Create `web/.env.local.example`** (copy to `.env.local` with real values)
 
 ```env
 NEXT_PUBLIC_API_URL=http://localhost:8000
-GROQ_API_KEY=gsk_...
+OPENAI_API_KEY=sk-...
 ```
 
 - [ ] **Step 3: Create `web/lib/types.ts`**
@@ -1492,19 +1492,19 @@ git commit -m "feat: Next.js frontend scaffold with shared API types"
 - Create: `web/app/api/chat/route.ts`, `web/app/page.tsx` (replace)
 
 **Interfaces:**
-- Consumes: backend `POST /simulations` (Task 8); Groq directly for chat small talk via `@ai-sdk/groq`.
+- Consumes: backend `POST /simulations` (Task 8); OpenAI directly for chat small talk via `@ai-sdk/openai`.
 - Produces: `/` page — chat that gathers business context, then "Build my multiverse" button posts the transcript to the backend and routes to `/sim/[id]?tl=[timelineId]`.
 
 - [ ] **Step 1: Create `web/app/api/chat/route.ts`**
 
 ```typescript
-import { groq } from "@ai-sdk/groq";
+import { openai } from "@ai-sdk/openai";
 import { streamText, convertToModelMessages, UIMessage } from "ai";
 
 export async function POST(req: Request) {
   const { messages }: { messages: UIMessage[] } = await req.json();
   const result = streamText({
-    model: groq("llama-3.3-70b-versatile"),
+    model: openai("gpt-5.4-mini"),
     system:
       "You are GrowMe's setup analyst. In at most 4 short questions, gather: product, price point, " +
       "budget, target audience, main competitors, 90-day goal, market conditions. Be brisk and friendly. " +
@@ -1515,7 +1515,7 @@ export async function POST(req: Request) {
 }
 ```
 
-*(If the installed AI SDK is v4, the equivalent is `messages` passed straight through and `result.toDataStreamResponse()` — check `package.json` and use the version's idiom.)*
+*(Installed AI SDK is **v7** (`ai@7`): `result.toUIMessageStreamResponse()` is deprecated in v7 but still works; the v7-preferred form is the top-level `createUIMessageStreamResponse` helper. Check the installed package's TypeScript types and use whichever compiles clean — do not guess from memory.)*
 
 - [ ] **Step 2: Replace `web/app/page.tsx`**
 
@@ -2149,7 +2149,7 @@ git commit -m "feat: cross-timeline KPI comparison charts"
 - Create: `api/scripts/seed_demo.py`
 
 **Interfaces:**
-- Consumes: `build_production_services()` — runs the REAL pipeline once, pre-Demo-Day, so a full multiverse sits in the DB even if wifi/Groq dies on stage.
+- Consumes: `build_production_services()` — runs the REAL pipeline once, pre-Demo-Day, so a full multiverse sits in the DB even if wifi/OpenAI dies on stage.
 
 - [ ] **Step 1: Create `api/scripts/seed_demo.py`**
 
@@ -2245,7 +2245,7 @@ Expected: `curl localhost:8000/health` → `{"status":"ok"}`
 - [ ] **Step 3: Deploy**
 
 - Backend: Railway (or AWS App Runner if AWS credits landed) — new project → deploy from repo `api/` dir with Dockerfile, set env vars from `api/.env`.
-- Frontend: `cd web && npx vercel --prod`, set `NEXT_PUBLIC_API_URL` to the Railway URL and `GROQ_API_KEY` in Vercel env.
+- Frontend: `cd web && npx vercel --prod`, set `NEXT_PUBLIC_API_URL` to the Railway URL and `OPENAI_API_KEY` in Vercel env.
 - Re-run `seed_demo.py` pointed at the production `DATABASE_URL`.
 
 - [ ] **Step 4: Create `README.md`** (repo root)
@@ -2261,7 +2261,7 @@ Every strategic decision and its full reasoning stays checkpointed forever —
 organizational memory you can argue with.
 
 ## Run locally
-1. `cd api && cp .env.example .env` (fill in Supabase `DATABASE_URL` + `GROQ_API_KEY`)
+1. `cd api && cp .env.example .env` (fill in Supabase `DATABASE_URL` + `OPENAI_API_KEY`)
 2. `uv sync && uv run python scripts/apply_schema.py`
 3. `uv run uvicorn growme.main:app --port 8000`
 4. `cd web && cp .env.local.example .env.local && npm i && npm run dev`
@@ -2270,7 +2270,7 @@ organizational memory you can argue with.
 ## Architecture
 Next.js + React Flow → FastAPI → LangGraph engine. The Postgres checkpointer IS
 the multiverse: timeline = thread, branch = fork-from-checkpoint, interrogation =
-checkpoint loaded into a frozen chat. LLMs via LiteLLM (Groq 70b reasoning /
+checkpoint loaded into a frozen chat. LLMs via LiteLLM (gpt-5.4-mini reasoning /
 8b summaries), every call traced in Langfuse.
 
 ## Enterprise addons (config, not code)

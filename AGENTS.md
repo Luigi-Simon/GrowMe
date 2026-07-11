@@ -49,12 +49,13 @@ product's core mechanic. Rounds are immutable once written.
 | `docs/superpowers/plans/2026-07-07-growme-implementation.md` | **The implementation plan. Source of truth for what to build**, task by task, with code skeletons, exact interfaces, and tests. If you were assigned "Task N", this is where Task N is defined. | every task |
 | `docs/superpowers/specs/2026-07-07-growme-architecture-design.md` | The design spec: architecture rationale, judging strategy, enterprise addons, demo script. | design questions, scope questions |
 | `AABW Larpers.md` | The original hackathon pitch document. Historical context only — the spec and plan supersede it (notably: Zep and Bedrock were demoted to addons). | curiosity |
-| `HACKATHON_PLAN.md`, `WhatYouDo.md`, `manual_steps.md`, `README.md` | Docs for the human team: execution timeline, per-person roles, account setup. **Not build specs** — never treat these as task definitions; if they conflict with the implementation plan, the plan wins. | nothing (humans only) |
+| `HACKATHON_PLAN.md`, `WhatYouDo.md`, `ForBusiness.md`, `manual_steps.md`, `README.md` | Docs for the human team: execution timeline, per-person roles, business playbook, account setup. **Not build specs** — never treat these as task definitions; if they conflict with the implementation plan, the plan wins. | nothing (humans only) |
 
 ## Global constraints (violating these = rejected work)
 
-- **Model ids live ONLY in `api/src/growme/config.py`** (env-overridable). Reasoning
-  tier `groq/llama-3.3-70b-versatile`, fast tier `groq/llama-3.1-8b-instant`.
+- **Model ids live ONLY in `api/src/growme/config.py`** (env-overridable). Provider is
+  OpenAI ($80 credits): reasoning tier `openai/gpt-5.4-mini`, fast tier
+  `openai/gpt-5.4-nano`. Quality escape hatch is env-only: `REASONING_MODEL=openai/gpt-5.4`.
 - KPI keys are exactly `cash`, `revenue`, `market_share`, `sentiment` (floats;
   the last two clamped 0–100). Agent roles are exactly `customer`, `competitor`,
   `market` with forced ids `cust`, `comp`, `mkt`. These names cross the API boundary —
@@ -86,4 +87,4 @@ product's core mechanic. Rounds are immutable once written.
   `python -m uv run pytest`). Python 3.12 is pinned via `api/.python-version`.
 - Secrets: copy `api/.env.example` → `api/.env` and `web/.env.local.example` →
   `web/.env.local`. Never commit either; `.gitignore` already covers them.
-- Live verification needs `GROQ_API_KEY` and a Supabase `DATABASE_URL` in `api/.env`.
+- Live verification needs `OPENAI_API_KEY` and a Supabase `DATABASE_URL` in `api/.env`.

@@ -19,7 +19,7 @@ what you think the backend did. At demo scale this is instant and eliminates a w
 class of drift bugs we have no time to debug on stage.
 
 The ONLY LLM call made from this codebase is the setup chat's small talk
-(`app/api/chat/route.ts`, Groq via AI SDK). Everything about the simulation —
+(`app/api/chat/route.ts`, OpenAI via AI SDK). Everything about the simulation —
 personas, rounds, interrogation answers — is the backend's job. If you find yourself
 adding an LLM call anywhere else here, you're building in the wrong repo half.
 
@@ -29,7 +29,7 @@ adding an LLM call anywhere else here, you're building in the wrong repo half.
 app/page.tsx            Setup chat (pre-processor). Gathers business context
                         conversationally, then POSTs the raw transcript to the
                         backend /simulations and routes to /sim/[id]?tl=[timelineId].
-app/api/chat/route.ts   The one Groq-backed chat route (small talk only — the
+app/api/chat/route.ts   The one OpenAI-backed chat route (small talk only — the
                         backend does the actual context extraction from transcript).
 app/sim/[id]/page.tsx   The main screen: multiverse graph (left), side panel (right),
                         compare strip (bottom). Owns tree state + refresh().

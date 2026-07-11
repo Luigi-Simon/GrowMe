@@ -82,26 +82,29 @@ Keys NEVER go in the git repo — `.env` files are gitignored on purpose.
 
 ---
 
-## 4. Groq (our LLM provider — the most critical key) **[ONE PERSON: Engineer 1]**
+## 4. OpenAI (our LLM provider — the most critical key) **[ONE PERSON: Engineer 1]**
 
-1. Go to https://console.groq.com → sign up.
-2. **Check the AABW perks tab first** (https://aitalent.genaifund.ai → Perks): if
-   there's a Groq promo/credits code, redeem it on this account before anything else.
-3. Left sidebar → **API Keys** → **Create API Key** → name it `growme` → copy the
-   key (starts with `gsk_`) → password doc as **GROQ_API_KEY**.
-4. Everyone: put it in `api/.env` AND `web/.env.local` as `GROQ_API_KEY=...`
+We have **$80 of OpenAI API credits** — the whole simulation runs on this account.
+
+1. Go to https://platform.openai.com → sign in to the account that holds the $80
+   credits (whoever owns it shares access details in the password doc).
+2. Confirm the credits are visible: **Settings → Billing** → credit balance shows.
+3. **API keys** (left sidebar or Settings) → **Create new secret key** → name it
+   `growme` → copy the key (starts with `sk-`) → password doc as **OPENAI_API_KEY**.
+   You see the full key ONLY once — copy it immediately.
+4. Everyone: put it in `api/.env` AND `web/.env.local` as `OPENAI_API_KEY=...`
    (backend uses it for the simulation, frontend uses it for the setup chat).
 5. **Test it works** (Engineer 1, before Day 4). PowerShell version:
    ```powershell
-   $headers = @{ "Authorization" = "Bearer gsk_YOUR_KEY_HERE"; "Content-Type" = "application/json" }
-   $body = '{"model":"llama-3.3-70b-versatile","messages":[{"role":"user","content":"say hi"}]}'
-   Invoke-RestMethod -Uri "https://api.groq.com/openai/v1/chat/completions" -Method Post -Headers $headers -Body $body
+   $headers = @{ "Authorization" = "Bearer sk-YOUR_KEY_HERE"; "Content-Type" = "application/json" }
+   $body = '{"model":"gpt-5.4-mini","messages":[{"role":"user","content":"say hi"}]}'
+   Invoke-RestMethod -Uri "https://api.openai.com/v1/chat/completions" -Method Post -Headers $headers -Body $body
    ```
    You should get a JSON reply containing "hi". If you get 401 → wrong key.
-   If 429 → rate limited, wait a minute.
-6. Note the free-tier rate limits shown in the console (requests/min per model).
-   If we hit them during the hackathon, that's when we redeem more perk credits or
-   add a second provider key via LiteLLM.
+   If 404 on the model → the model id changed; check https://platform.openai.com/docs/models
+   and update `api/.env` (`REASONING_MODEL`/`FAST_MODEL`) — model ids live in env/config only.
+6. **Set a usage limit** so a runaway loop can't burn all $80: Settings → Billing →
+   set a monthly budget/alert around $60. Check the usage dashboard each evening.
 
 ---
 
@@ -126,7 +129,7 @@ Keys NEVER go in the git repo — `.env` files are gitignored on purpose.
 1. Everyone registers on https://aitalent.genaifund.ai and joins the team there
    (whatever team-formation flow the portal has — team name: check with business team).
 2. Business team: open the **Perks** tab on Day 1 and collect EVERY relevant code:
-   - Groq credits (top priority — our engine runs on it)
+   - OpenAI credits (we have $80 already — more headroom never hurts); Groq codes as backup
    - Anthropic / OpenAI credits (backup providers via LiteLLM)
    - AWS credits (needed for the Bedrock addon → AWS track entry)
    - Anything from Langfuse / ClickHouse / Datadog (bonus-prize partner tools)
@@ -152,7 +155,7 @@ this whole section is optional-but-nice.
    - Framework preset: Next.js (auto-detected).
 4. **Environment Variables** — add both:
    - `NEXT_PUBLIC_API_URL` = the Railway backend URL from §8 (deploy backend FIRST)
-   - `GROQ_API_KEY` = from the password doc
+   - `OPENAI_API_KEY` = from the password doc
 5. Click **Deploy** → wait → you get `https://something.vercel.app` → password doc
    as **FRONTEND_URL**. Open it and click through the whole flow once.
 6. Redeploying after code changes: just `git push` — Vercel auto-deploys `main`.
@@ -167,9 +170,9 @@ this whole section is optional-but-nice.
 3. Click the created service → **Settings**:
    - **Root Directory**: `api` ← required, it finds our Dockerfile there.
 4. **Variables** tab → add everything from `api/.env`:
-   `DATABASE_URL`, `GROQ_API_KEY`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`,
+   `DATABASE_URL`, `OPENAI_API_KEY`, `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`,
    `LANGFUSE_HOST`, and (defaults, but explicit is safer)
-   `REASONING_MODEL=groq/llama-3.3-70b-versatile`, `FAST_MODEL=groq/llama-3.1-8b-instant`.
+   `REASONING_MODEL=openai/gpt-5.4-mini`, `FAST_MODEL=openai/gpt-5.4-nano`.
 5. **Settings** → **Networking** → **Generate Domain** → you get
    `https://something.up.railway.app` → password doc as **BACKEND_URL**.
 6. Test: open `BACKEND_URL/health` in a browser → must show `{"status":"ok"}`.
@@ -212,8 +215,8 @@ this whole section is optional-but-nice.
 - [ ] All 4 engineers: repo cloned, `pytest` passes, `npm run build` passes
 - [ ] All 4 engineers: `api/.env` + `web/.env.local` filled and the backend starts
       (`python -m uv run uvicorn growme.main:app --port 8000` → `/health` says ok)
-- [ ] Password doc has: DATABASE_URL, GROQ_API_KEY (tested!), LANGFUSE keys,
+- [ ] Password doc has: DATABASE_URL, OPENAI_API_KEY (tested!), LANGFUSE keys,
       Supabase DB password, portal logins
 - [ ] Supabase tables exist (after Task 6)
-- [ ] Perks redeemed: Groq at minimum; AWS if we want the Bedrock addon
+- [ ] OpenAI credits confirmed + usage limit set; AWS credits if we want the Bedrock addon
 - [ ] Business team knows the submission deadline and the fresh-code rule answer

@@ -24,7 +24,7 @@ AABW judges on four dimensions ("Production Deployments, Not Trophies"):
 | Feasibility of real-world deployment | Postgres + FastAPI + containerized backend — stack enterprises already run; Langfuse tracing built in |
 | Business impact & pitch clarity | Two visual wow moments: branching multiverse graph, live agent interrogation |
 
-**Partner perks to claim at kickoff:** Groq/OpenAI/Anthropic/Kimi API credits from the Perks tab; Langfuse is a technology partner (bonus-prize potential for partner-tool usage).
+**Partner perks to claim at kickoff:** extra API credits from the Perks tab (we already hold $80 of OpenAI credits — grab OpenAI/Anthropic/Groq codes as backups); Langfuse is a technology partner (bonus-prize potential for partner-tool usage).
 
 ## 3. System Architecture
 
@@ -48,7 +48,7 @@ AABW judges on four dimensions ("Production Deployments, Not Trophies"):
 │  └─────────────────────────────────────────────┘            │
 │  • Persona Compiler (setup JSON → agent prompts)            │
 │  • Interrogation service (checkpoint → frozen chat)         │
-│  • LiteLLM router (Groq fast tier / reasoning tier;         │
+│  • LiteLLM router (OpenAI fast tier / reasoning tier;       │
 │    Bedrock|Anthropic|Kimi = config swap)                    │
 │  • Langfuse tracing on every LLM call                       │
 └──────────────┬──────────────────────────────────────────────┘
@@ -71,8 +71,8 @@ Two deployable units. The frontend reads the simulation tree from the backend AP
 | Agent engine | LangGraph (Python) + `PostgresSaver` checkpointer | Checkpoint/fork/time-travel is the product mechanic, free |
 | Database | Supabase Postgres | Zero-setup managed Postgres; migration story to RDS |
 | LLM routing | LiteLLM | One API for all providers; provider swap = env var |
-| LLM fast tier | Groq `llama-3.1-8b-instant` | Round summaries, world-state compression |
-| LLM reasoning tier | Groq `llama-3.3-70b-versatile` (swap to Claude/Kimi if credits land) | Agent decisions, persona generation, interrogation |
+| LLM fast tier | OpenAI `gpt-5.4-nano` | Round summaries, world-state compression |
+| LLM reasoning tier | OpenAI `gpt-5.4-mini` (env-swap to `gpt-5.4` if quality demands) | Agent decisions, persona generation, interrogation |
 | Observability | Langfuse Cloud | Partner bonus + live trace of agents deliberating is demo material |
 | Backend hosting | Docker → Railway (or AWS App Runner if credits make it trivial) | One `Dockerfile`, no infra yak-shaving |
 
@@ -160,7 +160,7 @@ Langfuse is **not** an addon — it's wired in from the first LLM call.
 
 | Risk | Mitigation |
 |---|---|
-| Groq rate limits during live demo | Demo-mode pre-run tree; LiteLLM provider fallback; claim multiple providers' credits |
+| OpenAI rate limits / credit burn during live demo | Demo-mode pre-run tree; LiteLLM provider fallback; usage cap on the account; claim backup providers' credits |
 | LangGraph fork semantics surprise us | Prove fork mechanic in a terminal spike **first thing Day 1 AM** — it de-risks the whole product |
 | Simulation feels arbitrary to judges | Numeric KPIs with visible cause→effect in summaries; keep rounds to 3–4 agents so causality reads clearly |
 | Scope creep into addons | Addons strictly gated behind a working demo script |
