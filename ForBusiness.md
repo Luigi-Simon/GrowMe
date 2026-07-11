@@ -39,11 +39,47 @@ control — the save-and-branch system every software team on earth uses.")
 
 ---
 
+## 1b. How GrowMe actually works (the workflow — memorize this flow)
+
+You will explain this dozens of times. Here it is as 5 steps:
+
+```
+STEP 1: DESCRIBE          STEP 2: COMPILE           STEP 3: PLAY ROUNDS
+"I sell coffee subs,      GrowMe reads that and     You make a decision
+$50/mo, $20k budget,      creates 3 AI characters:  ("launch with influencer
+competitor is BeanBox"    🧑 your Customers          marketing") → each AI
+(you just chat this)      🏢 your Competitor         reacts → your numbers
+                          🌍 the Market              (cash, revenue, share,
+                                                     sentiment) move
+        ────────────────────────────────────────────────────►
+
+STEP 4: BRANCH (the multiverse)        STEP 5: INTERROGATE (the mic-drop)
+Right-click any past round:            Click any round → pick any AI
+"what if I'd priced at $100?"          character → ask it questions:
+A second timeline splits off           "WHY did you undercut us?"
+and both futures run side              It answers from that frozen
+by side on a graph.                    moment. It can't see the future.
+```
+
+What the judges see on screen: a **git-style graph** of timelines (each node = one
+round, colored green/amber/red by business health), a **side panel** where
+decisions get made and agents' reactions stream in live, **comparison charts** of
+any two timelines, and the dark-themed **Interrogation Room** chat.
+
+What's underneath (say this when someone asks "is it a real product?"): every
+round is saved as a checkpoint in a real Postgres database — branching and
+interrogation aren't features we faked, they're what checkpoints naturally give
+you. Every AI call is traced in Langfuse (audit trail). It deploys on the boring,
+trusted stack enterprises already run.
+
+---
+
 ## 2. Your hard deadlines (you own these, not the engineers)
 
 | When | What | Miss it = |
 |---|---|---|
-| **July 10, 9:00 PM** | Confirm our track on Devpost: **Founder Mode**, and dual-enter **Built with AWS** | We can't compete at all |
+| **By July 9 evening** | Finish the Financial Services II research (§2b) and hold the team track vote | Track decision made blind |
+| **July 10, 9:00 PM** | Confirm our track(s) on Devpost: **Founder Mode** (primary), **Built with AWS** (multiplier), and **Financial Services II** if §2b says go AND organizers allow multi-track entry — **ask an organizer directly, don't assume** | We can't compete at all |
 | **July 11 kick-off** | Attend, note prize details + round-1 judging format + any submission requirements they announce | We fly blind |
 | **July 11 night** | Demo video recorded (engineers drive, you direct + time it) | No round-1 pitch backup |
 | **July 12, 9:00 AM** | Devpost submission COMPLETE (target 8:30) | Everything was for nothing |
@@ -51,6 +87,86 @@ control — the save-and-branch system every software team on earth uses.")
 Also on you before Day 4: collect API credits from the portal's Perks tab
 (manual_steps.md §6) and get the official answer to "is code written before Day 4
 allowed?" — Engineer 1 needs that answer by Day 3 lunch.
+
+---
+
+## 2b. The two-track play: Founder Mode + Financial Services II
+
+Here's the strategy. GrowMe is a *decision simulator* — it doesn't care whether the
+decision is "price coffee at $50" or "hold how much liquidity in reserve." Same
+engine, different costume. So we may pitch it twice:
+
+- **Founder Mode (our home track):** the story is organizational memory — every
+  decision and its reasoning saved forever, interrogatable. This pitch is written
+  and stays the primary.
+- **Financial Services II (GoTymeX):** the story is risk — banks make branching,
+  high-stakes decisions under uncertainty, and regulators literally require them to
+  explain *why* decisions were made. Branch timelines = scenario/stress testing.
+  Interrogation Room = an audit trail you can question. It's the SAME two features,
+  described in bank language.
+
+And the overlap is the point: the FS II research makes the Founder Mode pitch
+stronger too, because "a digital bank could run treasury stress tests on this" is
+the most enterprise-credible sentence we can say to ANY judge.
+
+### Your research mission (do this July 8–9, ~3 hours total)
+
+**Step 1 — Get the raw material.** Log into the AABW portal → Tracks → Financial
+Services II (GoTymeX). Copy EVERY problem statement in that track, word for word,
+into your research doc. (From our earlier notes, expect things like an "agentic
+treasury and capital optimisation engine" and compliance/risk-assessment agents —
+but trust the portal, not our notes.)
+
+**Step 2 — Understand the sponsor.** Research GoTymeX: it's connected to GoTyme
+(a digital bank — verify who they are, what markets, what products, and what
+GoTymeX specifically does, from their own website and recent news). Write 5 bullet
+points. If they have a booth or workshop on Days 1–3, GO — ask them directly:
+*"what would make you actually pilot a winning solution?"* Write down the answer;
+it's gold for the pitch.
+
+**Step 3 — Score every problem statement (the fit test).** For each one, score
+0–2 on these five questions (max 10 points):
+
+1. Is it about **decisions under uncertainty**? (not data cleanup, not document
+   processing — GrowMe simulates decisions, it doesn't do paperwork)
+2. Would someone naturally ask **"what if we did X instead?"** (that's our
+   branching multiverse)
+3. Does someone (a regulator, an auditor, a boss) need to know **"why was this
+   decision made?"** after the fact? (that's our Interrogation Room)
+4. Can the outcome be shown as **a few numbers moving over rounds** (liquidity,
+   losses, exposure — like our cash/revenue/share/sentiment)?
+5. Can we demo it **without real bank data**? (we can simulate a made-up bank; we
+   cannot get real transaction data by Saturday)
+
+**Step 4 — Write the one-pager verdict:** the winning problem statement, its
+score, and — this is the key deliverable — **the translation table** for the demo:
+
+| GrowMe today (coffee demo) | FS II version |
+|---|---|
+| Founder describing their business | Treasury/risk lead describing the bank's position |
+| Decision: "price at $50 vs $100" | Decision: e.g. "keep 15% vs 25% liquidity buffer" |
+| 🧑 Customer agent | Depositors/borrowers agent (withdraw, default, churn) |
+| 🏢 Competitor agent | Market shock agent (rate spike, volume surge, rival bank promo) |
+| 🌍 Market agent | Regulator/macro agent (rules, stress events) |
+| KPIs: cash, revenue, share, sentiment | e.g. liquidity, losses, capital ratio, trust |
+| "Why did you undercut us in round 3?" | "Why did depositors run in round 3?" / audit Q&A |
+
+Fill the middle column from the ACTUAL problem statement you picked — the one
+above is an illustration, not the answer.
+
+**Step 5 — Bring it to the team vote (July 9 evening).** The engineers decide how
+expensive the reskin is (it may be as cheap as a different setup conversation — the
+setup chat already turns ANY description into agents). The team votes: FS II yes/no.
+Then you confirm tracks on Devpost before July 10, 9 PM — after asking an organizer
+whether one team may enter both enterprise tracks. If the answer is no, we stay
+Founder Mode and still USE the FS II research as our enterprise slide.
+
+### If we go dual-track: the pitch delta
+
+You do NOT write a second deck. You swap two slides: the demo scenario slide
+(bank costume instead of coffee) and the "who pays" slide (GoTymeX's own words
+from Step 2). Everything else — workflow, tech credibility, competition — is
+identical. Rehearse the bank-flavored 60-second variant separately.
 
 ---
 
@@ -152,8 +268,10 @@ Silence is the only real failure.
 ## 6. Your day-by-day at a glance
 
 - **Days 1–3:** deadlines table §2 (track confirmation!), perks collection,
+  **the FS II research mission §2b (July 8–9, verdict by the 9th evening)**,
   market research §3, deck draft §4. Go to workshops that mention our partners
-  (AWS, Langfuse) and take notes on what they say makes a winner.
+  (AWS, Langfuse) and visit the **GoTymeX booth** — take notes on what they say
+  makes a winner.
 - **Day 4:** you're at every checkpoint (times in HACKATHON_PLAN.md §2) watching
   the demo take shape and rewriting the script to match reality. Between
   checkpoints: finalize deck, visit AWS + Langfuse booths, prep the Devpost

@@ -70,9 +70,11 @@ This prep is what makes the build days calm instead of chaotic. Split it up:
       if required.)
 - [ ] **Everyone:** copy `api/.env.example` → `api/.env` and
       `web/.env.local.example` → `web/.env.local`, fill from the password doc.
-- [ ] **Business team — HARD DEADLINE: confirm our track on Devpost by July 10,
-      9:00 PM ICT** (Founder Mode; dual-enter Built with AWS). Miss this and we
-      cannot compete. Submission deadline is July 12, 9:00 AM Hanoi time.
+- [ ] **Business team — HARD DEADLINE: confirm our track(s) on Devpost by July 10,
+      9:00 PM ICT** (Founder Mode; dual-enter Built with AWS; possibly Financial
+      Services II per the research verdict in ForBusiness.md §2b — team votes July 9
+      evening). Miss this and we cannot compete. Submission deadline is July 12,
+      9:00 AM Hanoi time.
 - [ ] **Eng 3 + 4:** read React Flow's quickstart (15 min) and the AI SDK v7 `useChat`
       docs so you can judge whether the AI's frontend code is sane.
 
@@ -86,7 +88,8 @@ put phone alarms on them. At each checkpoint: everyone merges green work to
 
 ### T+0 → T+0:30 — Kickoff huddle
 - Confirm track submission details with business team (Founder Mode + Built with AWS
-  dual entry).
+  dual entry; if the FS II vote was YES, agree which demo scenario — coffee or bank —
+  is the primary and whether the FS II reskin is just a different setup conversation).
 - Everyone pulls `master`, opens their AI tool in the repo root, confirms env files.
 
 ### T+0:30 → T+3 — Parallel block A (foundations)
